@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercice 1 - Solution complète product model</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.8;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 3rem;
+            margin: 2rem auto;
+            max-width: 900px;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 2rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .hero-section h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            color: #6b7280;
+        }
+
+        .part-card {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-left: 5px solid var(--primary-color);
+            transition: all 0.3s;
+        }
+
+        .part-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .part-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .part-card .btn {
+            margin-top: 1rem;
+        }
+
+        .badge-custom {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-block;
+            margin: 0.5rem;
+        }
+
+        .file-list {
+            background: #f9fafb;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .file-list ul {
+            margin-bottom: 0;
+        }
+
+        .file-list li {
+            padding: 0.3rem 0;
+        }
+
+        .icon-box {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 15px;
+            text-align: center;
+            line-height: 60px;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .success-box {
+            background: #d1fae5;
+            border-left: 5px solid var(--success-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="main-card">
+            
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="icon-box">
+                    <i class="fas fa-box"></i>
+                </div>
+                <h1>Exercice 1 : Product Model</h1>
+                <p>Solution complète avec architecture MVC en PHP PDO</p>
+                
+                <div>
+                    <span class="badge-custom"><i class="fas fa-check-circle"></i> CRUD Complet</span>
+                    <span class="badge-custom"><i class="fas fa-search"></i> Recherche</span>
+                    <span class="badge-custom"><i class="fas fa-shield-alt"></i> Validation</span>
+                </div>
+            </div>
+
+            <!-- Objectifs -->
+            <div class="success-box">
+                <h4><i class="fas fa-bullseye"></i> Objectifs de l'exercice</h4>
+                <ul class="mb-0">
+                    <li>✅ Créer une table "products" avec les champs : id, name, price, description, created_at</li>
+                    <li>✅ Créer le fichier ProductModel.php avec les méthodes CRUD complètes</li>
+                    <li>✅ Implémenter une méthode de recherche par nom</li>
+                    <li>✅ Ajouter une validation du prix (doit être positif)</li>
+                    <li>✅ Interface utilisateur complète avec Bootstrap 5</li>
+                </ul>
+            </div>
+
+            <!-- Partie 1 -->
+            <div class="part-card">
+                <h3><i class="fas fa-database text-primary"></i> Partie 1 : Arborescence, SQL, Config & Model</h3>
+                <p>Cette partie contient :</p>
+                <div class="file-list">
+                    <ul>
+                        <li><i class="fas fa-folder-tree text-warning"></i> Arborescence complète du projet</li>
+                        <li><i class="fas fa-database text-info"></i> Script SQL de création de la table products</li>
+                        <li><i class="fas fa-cog text-secondary"></i> Configuration de la base de données (database.php)</li>
+                        <li><i class="fas fa-cube text-success"></i> ProductModel.php complet avec toutes les méthodes</li>
+                        <li><i class="fas fa-cogs text-primary"></i> ProductController.php avec toutes les actions</li>
+                    </ul>
+                </div>
+                <a href="exercice-1-product-model-complet.html" class="btn btn-primary" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> Ouvrir la Partie 1
+                </a>
+            </div>
+
+            <!-- Partie 2 -->
+            <div class="part-card">
+                <h3><i class="fas fa-eye text-success"></i> Partie 2 : Header, Footer et Vue Liste</h3>
+                <p>Cette partie contient :</p>
+                <div class="file-list">
+                    <ul>
+                        <li><i class="fas fa-file-code text-primary"></i> Header commun (views/layout/header.php)</li>
+                        <li><i class="fas fa-file-code text-secondary"></i> Footer commun (views/layout/footer.php)</li>
+                        <li><i class="fas fa-list text-success"></i> Vue liste des produits avec recherche</li>
+                        <li><i class="fas fa-bell text-warning"></i> Système de messages de feedback</li>
+                        <li><i class="fas fa-trash text-danger"></i> Actions de modification et suppression</li>
+                    </ul>
+                </div>
+                <a href="exercice-1-partie-2-views.html" class="btn btn-success" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> Ouvrir la Partie 2
+                </a>
+            </div>
+
+            <!-- Partie 3 -->
+            <div class="part-card">
+                <h3><i class="fas fa-wpforms text-warning"></i> Partie 3 : Formulaires et Configuration</h3>
+                <p>Cette partie contient :</p>
+                <div class="file-list">
+                    <ul>
+                        <li><i class="fas fa-plus-square text-success"></i> Formulaire de création (create.php)</li>
+                        <li><i class="fas fa-edit text-warning"></i> Formulaire d'édition (edit.php)</li>
+                        <li><i class="fas fa-door-open text-primary"></i> Point d'entrée (public/index.php)</li>
+                        <li><i class="fas fa-cog text-secondary"></i> Configuration Apache (.htaccess)</li>
+                        <li><i class="fas fa-rocket text-info"></i> Instructions d'installation complètes</li>
+                    </ul>
+                </div>
+                <a href="exercice-1-partie-3-formulaires.html" class="btn btn-warning" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> Ouvrir la Partie 3
+                </a>
+            </div>
+
+            <!-- Structure globale -->
+            <div class="alert alert-info mt-4">
+                <h5><i class="fas fa-info-circle"></i> Structure globale du projet</h5>
+                <pre style="background: #1e293b; color: #f8f8f2; padding: 1rem; border-radius: 5px; overflow-x: auto;">
+mon-projet-mvc/
+│
+├── 📁 config/
+│   └── 📄 database.php
+│
+├── 📁 models/
+│   └── 📄 ProductModel.php
+│
+├── 📁 controllers/
+│   └── 📄 ProductController.php
+│
+├── 📁 views/
+│   ├── 📁 layout/
+│   │   ├── 📄 header.php
+│   │   └── 📄 footer.php
+│   └── 📁 products/
+│       ├── 📄 list.php
+│       ├── 📄 create.php
+│       └── 📄 edit.php
+│
+├── 📁 public/
+│   └── 📄 index.php
+│
+├── 📁 sql/
+│   └── 📄 create_products_table.sql
+│
+└── 📄 .htaccess
+                </pre>
+            </div>
+
+            <!-- Fonctionnalités -->
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-check-circle text-success"></i> Fonctionnalités</h5>
+                    <ul>
+                        <li>✅ Création de produits</li>
+                        <li>✅ Affichage de la liste</li>
+                        <li>✅ Modification de produits</li>
+                        <li>✅ Suppression de produits</li>
+                        <li>✅ Recherche par nom</li>
+                        <li>✅ Validation du prix</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5><i class="fas fa-shield-alt text-primary"></i> Sécurité</h5>
+                    <ul>
+                        <li>🔒 Requêtes préparées PDO</li>
+                        <li>🔒 Protection XSS</li>
+                        <li>🔒 Validation côté serveur</li>
+                        <li>🔒 Nettoyage des données</li>
+                        <li>🔒 Gestion des erreurs</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Accès rapide -->
+            <div class="text-center mt-5">
+                <h4>Accès rapide aux 3 parties</h4>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-3">
+                    <a href="exercice-1-product-model-complet.html" class="btn btn-lg btn-primary" target="_blank">
+                        <i class="fas fa-database"></i> Partie 1
+                    </a>
+                    <a href="exercice-1-partie-2-views.html" class="btn btn-lg btn-success" target="_blank">
+                        <i class="fas fa-eye"></i> Partie 2
+                    </a>
+                    <a href="exercice-1-partie-3-formulaires.html" class="btn btn-lg btn-warning" target="_blank">
+                        <i class="fas fa-wpforms"></i> Partie 3
+                    </a>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <hr class="my-5">
+            <div class="text-center text-muted">
+                <p>
+                    <i class="fas fa-graduation-cap"></i> 
+                    <strong>Formation MVC PHP PDO</strong> - MODE 83 - 2025
+                </p>
+                <p class="small">
+                    Solution complète de l'exercice 1 avec code commenté et prêt à l'emploi
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercice 1 - Views et Point d'Entrée</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --code-bg: #1e293b;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.8;
+            background-color: #f9fafb;
+        }
+
+        .header {
+            background: var(--gradient-1);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .code-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .code-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            border-left: 5px solid var(--primary-color);
+            padding-left: 1rem;
+        }
+
+        .code-block {
+            background: var(--code-bg);
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            position: relative;
+            margin-top: 1rem;
+        }
+
+        .code-block pre {
+            margin: 0;
+            white-space: pre;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .copy-btn.copied {
+            background: var(--success-color);
+            border-color: var(--success-color);
+        }
+
+        .keyword { color: #ff79c6; }
+        .string { color: #f1fa8c; }
+        .comment { color: #6272a4; font-style: italic; }
+        .function { color: #50fa7b; }
+        .variable { color: #8be9fd; }
+        .number { color: #bd93f9; }
+
+        .info-box {
+            background: #e0f2fe;
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin: 1.5rem 0;
+        }
+
+        .file-badge {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+
+        .success-box {
+            background: #d1fae5;
+            border-left: 5px solid var(--success-color);
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin: 1.5rem 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="container">
+            <h1><i class="fas fa-eye"></i> Partie 2 : Les Vues et Point d'Entrée</h1>
+            <p class="lead">Header, Footer, Vues des produits et index.php</p>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- ÉTAPE 5: HEADER -->
+        <div class="code-section">
+            <h3><span class="step-number">5</span> En-tête commun (Header)</h3>
+            <div class="file-badge"><i class="fas fa-file-code"></i> views/layout/header.php</div>
+            
+            <div class="info-box">
+                <strong><i class="fas fa-info-circle"></i> Description :</strong> En-tête HTML réutilisable pour toutes les pages.
+            </div>
+
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copier</button>
+                <pre><span class="keyword">&lt;!DOCTYPE html&gt;</span>
+<span class="keyword">&lt;html</span> lang=<span class="string">"fr"</span><span class="keyword">&gt;</span>
+<span class="keyword">&lt;head&gt;</span>
+    <span class="keyword">&lt;meta</span> charset=<span class="string">"UTF-8"</span><span class="keyword">&gt;</span>
+    <span class="keyword">&lt;meta</span> name=<span class="string">"viewport"</span> content=<span class="string">"width=device-width, initial-scale=1.0"</span><span class="keyword">&gt;</span>
+    <span class="keyword">&lt;title&gt;&lt;?php</span> <span class="keyword">echo</span> <span class="variable">$title</span> ?? <span class="string">'Gestion des Produits'</span>; <span class="keyword">?&gt;&lt;/title&gt;</span>
+    
+    <span class="comment">&lt;!-- Bootstrap 5 CSS --&gt;</span>
+    <span class="keyword">&lt;link</span> href=<span class="string">"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"</span> rel=<span class="string">"stylesheet"</span><span class="keyword">&gt;</span>
+    
+    <span class="comment">&lt;!-- Font Awesome --&gt;</span>
+    <span class="keyword">&lt;link</span> rel=<span class="string">"stylesheet"</span> href=<span class="string">"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"</span><span class="keyword">&gt;</span>
+    
+    <span class="keyword">&lt;style&gt;</span>
+        :root {
+            --primary-color: #2563eb;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+        }
+        
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .main-content {
+            flex: 1;
+        }
+        
+        footer {
+            background-color: #1f2937;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        .alert {
+            border-radius: 10px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+    <span class="keyword">&lt;/style&gt;</span>
+<span class="keyword">&lt;/head&gt;</span>
+<span class="keyword">&lt;body&gt;</span>
+    
+    <span class="comment">&lt;!-- Navbar --&gt;</span>
+    <span class="keyword">&lt;nav</span> class=<span class="string">"navbar navbar-expand-lg navbar-dark"</span><span class="keyword">&gt;</span>
+        <span class="keyword">&lt;div</span> class=<span class="string">"container"</span><span class="keyword">&gt;</span>
+            <span class="keyword">&lt;a</span> class=<span class="string">"navbar-brand"</span> href=<span class="string">"index.php"</span><span class="keyword">&gt;</span>
+                <span class="keyword">&lt;i</span> class=<span class="string">"fas fa-box"</span><span class="keyword">&gt;&lt;/i&gt;</span> Gestion Produits
+            <span class="keyword">&lt;/a&gt;</span>
+            <span class="keyword">&lt;button</span> class=<span class="string">"navbar-toggler"</span> type=<span class="string">"button"</span> data-bs-toggle=<span class="string">"collapse"</span> data-bs-target=<span class="string">"#navbarNav"</span><span class="keyword">&gt;</span>
+                <span class="keyword">&lt;span</span> class=<span class="string">"navbar-toggler-icon"</span><span class="keyword">&gt;&lt;/span&gt;</span>
+            <span class="keyword">&lt;/button&gt;</span>
+            <span class="keyword">&lt;div</span> class=<span class="string">"collapse navbar-collapse"</span> id=<span class="string">"navbarNav"</span><span class="keyword">&gt;</span>
+                <span class="keyword">&lt;ul</span> class=<span class="string">"navbar-nav ms-auto"</span><span class="keyword">&gt;</span>
+                    <span class="keyword">&lt;li</span> class=<span class="string">"nav-item"</span><span class="keyword">&gt;</span>
+                        <span class="keyword">&lt;a</span> class=<span class="string">"nav-link"</span> href=<span class="string">"index.php"</span><span class="keyword">&gt;&lt;i</span> class=<span class="string">"fas fa-list"</span><span class="keyword">&gt;&lt;/i&gt;</span> Liste<span class="keyword">&lt;/a&gt;</span>
+                    <span class="keyword">&lt;/li&gt;</span>
+                    <span class="keyword">&lt;li</span> class=<span class="string">"nav-item"</span><span class="keyword">&gt;</span>
+                        <span class="keyword">&lt;a</span> class=<span class="string">"nav-link"</span> href=<span class="string">"index.php?action=create"</span><span class="keyword">&gt;&lt;i</span> class=<span class="string">"fas fa-plus"</span><span class="keyword">&gt;&lt;/i&gt;</span> Nouveau<span class="keyword">&lt;/a&gt;</span>
+                    <span class="keyword">&lt;/li&gt;</span>
+                <span class="keyword">&lt;/ul&gt;</span>
+            <span class="keyword">&lt;/div&gt;</span>
+        <span class="keyword">&lt;/div&gt;</span>
+    <span class="keyword">&lt;/nav&gt;</span>
+    
+    <span class="comment">&lt;!-- Contenu principal --&gt;</span>
+    <span class="keyword">&lt;div</span> class=<span class="string">"container main-content mt-4"</span><span class="keyword">&gt;</span></pre>
+            </div>
+        </div>
+
+        <!-- ÉTAPE 6: FOOTER -->
+        <div class="code-section">
+            <h3><span class="step-number">6</span> Pied de page commun (Footer)</h3>
+            <div class="file-badge"><i class="fas fa-file-code"></i> views/layout/footer.php</div>
+            
+            <div class="info-box">
+                <strong><i class="fas fa-info-circle"></i> Description :</strong> Pied de page HTML réutilisable pour toutes les pages.
+            </div>
+
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copier</button>
+                <pre>    <span class="keyword">&lt;/div&gt;</span> <span class="comment">&lt;!-- Fin du container principal --&gt;</span>
+    
+    <span class="comment">&lt;!-- Footer --&gt;</span>
+    <span class="keyword">&lt;footer</span> class=<span class="string">"text-center"</span><span class="keyword">&gt;</span>
+        <span class="keyword">&lt;div</span> class=<span class="string">"container"</span><span class="keyword">&gt;</span>
+            <span class="keyword">&lt;p</span> class=<span class="string">"mb-0"</span><span class="keyword">&gt;</span>
+                <span class="keyword">&lt;i</span> class=<span class="string">"fas fa-graduation-cap"</span><span class="keyword">&gt;&lt;/i&gt;</span> 
+                &amp;copy; <span class="keyword">&lt;?php</span> <span class="keyword">echo</span> date(<span class="string">'Y'</span>); <span class="keyword">?&gt;</span> - Formation MVC PHP PDO - MODE 83
+            <span class="keyword">&lt;/p&gt;</span>
+        <span class="keyword">&lt;/div&gt;</span>
+    <span class="keyword">&lt;/footer&gt;</span>
+    
+    <span class="comment">&lt;!-- Bootstrap JS --&gt;</span>
+    <span class="keyword">&lt;script</span> src=<span class="string">"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"</span><span class="keyword">&gt;&lt;/script&gt;</span>
+<span class="keyword">&lt;/body&gt;</span>
+<span class="keyword">&lt;/html&gt;</span></pre>
+            </div>
+        </div>
+
+        <!-- ÉTAPE 7: VUE LISTE -->
+        <div class="code-section">
+            <h3><span class="step-number">7</span> Vue Liste des Produits</h3>
+            <div class="file-badge"><i class="fas fa-list"></i> views/products/list.php</div>
+            
+            <div class="info-box">
+                <strong><i class="fas fa-info-circle"></i> Description :</strong> Affiche la liste de tous les produits avec recherche, modification et suppression.
+            </div>
+
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copier</button>
+                <pre><span class="keyword">&lt;?php</span> <span class="keyword">require_once</span> __DIR__ . <span class="string">'/../layout/header.php'</span>; <span class="keyword">?&gt;</span>
+
+<span class="keyword">&lt;div</span> class=<span class="string">"row mb-4"</span><span class="keyword">&gt;</span>
+    <span class="keyword">&lt;div</span> class=<span class="string">"col-md-6"</span><span class="keyword">&gt;</span>
+        <span class="keyword">&lt;h1&gt;&lt;i</span> class=<span class="string">"fas fa-box text-primary"</span><span class="keyword">&gt;&lt;/i&gt;</span> <span class="keyword">&lt;?php</span> <span class="keyword">echo</span> <span class="variable">$title</span>; <span class="keyword">?&gt;&lt;/h1&gt;</span>
+    <span class="keyword">&lt;/div&gt;</span>
+    <span class="keyword">&lt;div</span> class=<span class="string">"col-md-6 text-end"</span><span class="keyword">&gt;</span>
+        <span class="keyword">&lt;a</span> href=<span class="string">"index.php?action=create"</span> class=<span class="string">"btn btn-primary"</span><span class="keyword">&gt;</span>
+            <span class="keyword">&lt;i</span> class=<span class="string">"fas fa-plus"</span><span class="keyword">&gt;&lt;/i&gt;</span> Nouveau Produit
+        <span class="keyword">&lt;/a&gt;</span>
+    <span class="keyword">&lt;/div&gt;</span>
+<span class="keyword">&lt;/div&gt;</span>
+
+<span class="comment">&lt;!-- Messages de feedback --&gt;</span>
+<span class="keyword">&lt;?php</span> <span class="keyword">if</span> (isset(<span class="variable">$message</span>)): <span class="keyword">?&gt;</span>
+    <span class="keyword">&lt;?php</span> <span class="keyword">if</span> (<span class="variable">$message</span> === <span class="string">'created'</span>): <span class="keyword">?&gt;</span>
+        <span class="keyword">&lt;div</span> class=<span class="string">"alert alert-success alert-dismissible fade show"</span><span class="keyword">&gt;</span>
+            <span class="keyword">&lt;i</span> class=<span class="string">"fas fa-check-circle"</span><span class="keyword">&gt;&lt;/i&gt;</span> Produit créé avec succès !
+            <span class="keyword">&lt;button</span> type=<span class="string">"button"</span> class=<span class="string">"btn-close"</span> data-bs-dismiss=<span class="string">"alert"</span><span class="keyword">&gt;&lt;/button&gt;</span>
+        <span class="keyword">&lt;/div&gt;</span>
+    <span class="keyword">&lt;?php</span> <span class="keyword">elseif</span> (<span class="variable">$message</span> === <span class="string">'updated'</span>): <span class="keyword">?&gt;</span>
+        <span class="keyword">&lt;div</span> class=<span class="string">"alert alert-info alert-dismissible fade show"</span><span class="keyword">&gt;</span>
+            <span class="keyword">&lt;i</span> class=<span class="string">"fas fa-info-circle"</span><span class="keyword">&gt;&lt;/i&gt;</span> Produit mis à jour avec succès !
+            <span class="keyword">&lt;button</span> type=<span class="string">"button"</span> class=<span class="string">"btn-close"</span> data-bs-dismiss=<span class="string">"alert"</span><span class="keyword">&gt;&lt;/button&gt;</span>
+        <span class="keyword">&lt;/div&gt;</span>
+    <span class="keyword">&lt;?php</span> <span class="keyword">elseif</span> (<span class="variable">$message</span> === <span class="string">'deleted'</span>): <span class="keyword">?&gt;</span>
+        <span class="keyword">&lt;div</span> class=<span class="string">"alert alert-warning alert-dismissible fade show"</span><span class="keyword">&gt;</span>
+            <span class="keyword">&lt;i</span> class=<span class="string">"fas fa-trash"</span><span class="keyword">&gt;&lt;/i&gt;</span> Produit supprimé avec succès !
+            <span class="keyword">&lt;button</span> type=<span class="string">"button"</span> class=<span class="string">"btn-close"</span> data-bs-dismiss=<span class="string">"alert"</span><span class="keyword">&gt;&lt;/button&gt;</span>
+        <span class="keyword">&lt;/div&gt;</span>
+    <span class="keyword">&lt;?php</span> <span class="keyword">endif</span>; <span class="keyword">?&gt;</span>
+<span class="keyword">&lt;?php</span> <span class="keyword">endif</span>; <span class="keyword">?&gt;</span>
+
+<span class="comment">&lt;!-- Barre de recherche --&gt;</span>
+<span class="keyword">&lt;div</span> class=<span class="string">"card mb-4"</span><span class="keyword">&gt;</span>
+    <span class="keyword">&lt;div</span> class=<span class="string">"card-body"</span><span class="keyword">&gt;</span>
+        <span class="keyword">&lt;form</span> method=<span class="string">"GET"</span> action=<span class="string">"index.php"</span> class=<span class="string">"row g-3"</span><span class="keyword">&gt;</span>
+            <span class="keyword">&lt;div</span> class=<span class="string">"col-md-10"</span><span class="keyword">&gt;</span>
+                <span class="keyword">&lt;input</span> type=<span class="string">"text"</span> 
+                       name=<span class="string">"search"</span> 
+                       class=<span class="string">"form-control"</span> 
+                       placeholder=<span class="string">"Rechercher un produit par nom..."</span>
+                       value=<span class="string">"<span class="keyword">&lt;?php</span> <span class="keyword">echo</span> <span class="variable">$_GET</span>[<span class="string">'search'</span>] ?? <span class="string">''</span>; <span class="keyword">?&gt;</span>"</span><span class="keyword">&gt;</span>
+            <span class="keyword">&lt;/div&gt;</span>
+            <span class="keyword">&lt;div</span> class=<span class="string">"col-md-2"</span><span class="keyword">&gt;</span>
+                <span class="keyword">&lt;button</span> type=<span class="string">"submit"</span> class=<span class="string">"btn btn-primary w-100"</span><span class="keyword">&gt;</span>
+                    <span class="keyword">&lt;i</span> class=<span class="string">"fas fa-search"</span><span class="keyword">&gt;&lt;/i&gt;</span> Rechercher
+                <span class="keyword">&lt;/button&gt;</span>
+            <span class="keyword">&lt;/div&gt;</span>
+        <span class="keyword">&lt;/form&gt;</span>
+        
+        <span class="keyword">&lt;?php</span> <span class="keyword">if</span> (isset(<span class="variable">$_GET</span>[<span class="string">'search'</span>]) && !empty(<span class="variable">$_GET</span>[<span class="string">'search'</span>])): <span class="keyword">?&gt;</span>
+            <span class="keyword">&lt;a</span> href=<span class="string">"index.php"</span> class=<span class="string">"btn btn-sm btn-outline-secondary mt-2"</span><span class="keyword">&gt;</span>
+                <span class="keyword">&lt;i</span> class=<span class="string">"fas fa-times"</span><span class="keyword">&gt;&lt;/i&gt;</span> Effacer la recherche
+            <span class="keyword">&lt;/a&gt;</span>
+        <span class="keyword">&lt;?php</span> <span class="keyword">endif</span>; <span class="keyword">?&gt;</span>
+    <span class="keyword">&lt;/div&gt;</span>
+<span class="keyword">&lt;/div&gt;</span>
+
+<span class="comment">&lt;!-- Tableau des produits --&gt;</span>
+<span class="keyword">&lt;div</span> class=<span class="string">"card"</span><span class="keyword">&gt;</span>
+    <span class="keyword">&lt;div</span> class=<span class="string">"card-body"</span><span class="keyword">&gt;</span>
+        <span class="keyword">&lt;?php</span> <span class="keyword">if</span> (<span class="variable">$products</span>->rowCount() > <span class="number">0</span>): <span class="keyword">?&gt;</span>
+            <span class="keyword">&lt;div</span> class=<span class="string">"table-responsive"</span><span class="keyword">&gt;</span>
+                <span class="keyword">&lt;table</span> class=<span class="string">"table table-hover"</span><span class="keyword">&gt;</span>
+                    <span class="keyword">&lt;thead</span> class=<span class="string">"table-primary"</span><span class="keyword">&gt;</span>
+                        <span class="keyword">&lt;tr&gt;</span>
+                            <span class="keyword">&lt;th&gt;</span>ID<span class="keyword">&lt;/th&gt;</span>
+                            <span class="keyword">&lt;th&gt;</span>Nom<span class="keyword">&lt;/th&gt;</span>
+                            <span class="keyword">&lt;th&gt;</span>Prix<span class="keyword">&lt;/th&gt;</span>
+                            <span class="keyword">&lt;th&gt;</span>Description<span class="keyword">&lt;/th&gt;</span>
+                            <span class="keyword">&lt;th&gt;</span>Date de création<span class="keyword">&lt;/th&gt;</span>
+                            <span class="keyword">&lt;th&gt;</span>Actions<span class="keyword">&lt;/th&gt;</span>
+                        <span class="keyword">&lt;/tr&gt;</span>
+                    <span class="keyword">&lt;/thead&gt;</span>
+                    <span class="keyword">&lt;tbody&gt;</span>
+                        <span class="keyword">&lt;?php</span> <span class="keyword">while</span> (<span class="variable">$row</span> = <span class="variable">$products</span>->fetch()): <span class="keyword">?&gt;</span>
+                            <span class="keyword">&lt;tr&gt;</span>
+                                <span class="keyword">&lt;td&gt;&lt;strong&gt;</span>#<span class="keyword">&lt;?php</span> <span class="keyword">echo</span> <span class="variable">$row</span>[<span class="string">'id'</span>]; <span class="keyword">?&gt;&lt;/strong&gt;&lt;/td&gt;</span>
+                                <span class="keyword">&lt;td&gt;&lt;?php</span> <span class="keyword">echo</span> htmlspecialchars(<span class="variable">$row</span>[<span class="string">'name'</span>]); <span class="keyword">?&gt;&lt;/td&gt;</span>
+                                <span class="keyword">&lt;td&gt;&lt;strong</span> class=<span class="string">"text-success"</span><span class="keyword">&gt;</span>
+                                    <span class="keyword">&lt;?php</span> <span class="keyword">echo</span> number_format(<span class="variable">$row</span>[<span class="string">'price'</span>], <span class="number">2</span>, <span class="string">','</span>, <span class="string">' '</span>); <span class="keyword">?&gt;</span> €
+                                <span class="keyword">&lt;/strong&gt;&lt;/td&gt;</span>
+                                <span class="keyword">&lt;td&gt;</span>
+                                    <span class="keyword">&lt;?php</span> 
+                                    <span class="variable">$desc</span> = htmlspecialchars(<span class="variable">$row</span>[<span class="string">'description'</span>]);
+                                    <span class="keyword">echo</span> strlen(<span class="variable">$desc</span>) > <span class="number">50</span> ? substr(<span class="variable">$desc</span>, <span class="number">0</span>, <span class="number">50</span>) . <span class="string">'...'</span> : <span class="variable">$desc</span>;
+                                    <span class="keyword">?&gt;</span>
+                                <span class="keyword">&lt;/td&gt;</span>
+                                <span class="keyword">&lt;td&gt;</span>
+                                    <span class="keyword">&lt;small</span> class=<span class="string">"text-muted"</span><span class="keyword">&gt;</span>
+                                        <span class="keyword">&lt;?php</span> <span class="keyword">echo</span> date(<span class="string">'d/m/Y H:i'</span>, strtotime(<span class="variable">$row</span>[<span class="string">'created_at'</span>])); <span class="keyword">?&gt;</span>
+                                    <span class="keyword">&lt;/small&gt;</span>
+                                <span class="keyword">&lt;/td&gt;</span>
+                                <span class="keyword">&lt;td&gt;</span>
+                                    <span class="keyword">&lt;a</span> href=<span class="string">"index.php?action=edit&amp;id=<span class="keyword">&lt;?php</span> <span class="keyword">echo</span> <span class="variable">$row</span>[<span class="string">'id'</span>]; <span class="keyword">?&gt;</span>"</span> 
+                                       class=<span class="string">"btn btn-sm btn-warning"</span>
+                                       title=<span class="string">"Modifier"</span><span class="keyword">&gt;</span>
+                                        <span class="keyword">&lt;i</span> class=<span class="string">"fas fa-edit"</span><span class="keyword">&gt;&lt;/i&gt;</span>
+                                    <span class="keyword">&lt;/a&gt;</span>
+                                    <span class="keyword">&lt;a</span> href=<span class="string">"index.php?action=delete&amp;id=<span class="keyword">&lt;?php</span> <span class="keyword">echo</span> <span class="variable">$row</span>[<span class="string">'id'</span>]; <span class="keyword">?&gt;</span>"</span> 
+                                       class=<span class="string">"btn btn-sm btn-danger"</span>
+                                       title=<span class="string">"Supprimer"</span>
+                                       onclick=<span class="string">"return confirm('Êtes-vous sûr de vouloir supprimer ce produit ?')"</span><span class="keyword">&gt;</span>
+                                        <span class="keyword">&lt;i</span> class=<span class="string">"fas fa-trash"</span><span class="keyword">&gt;&lt;/i&gt;</span>
+                                    <span class="keyword">&lt;/a&gt;</span>
+                                <span class="keyword">&lt;/td&gt;</span>
+                            <span class="keyword">&lt;/tr&gt;</span>
+                        <span class="keyword">&lt;?php</span> <span class="keyword">endwhile</span>; <span class="keyword">?&gt;</span>
+                    <span class="keyword">&lt;/tbody&gt;</span>
+                <span class="keyword">&lt;/table&gt;</span>
+            <span class="keyword">&lt;/div&gt;</span>
+        <span class="keyword">&lt;?php</span> <span class="keyword">else</span>: <span class="keyword">?&gt;</span>
+            <span class="keyword">&lt;div</span> class=<span class="string">"alert alert-info text-center"</span><span class="keyword">&gt;</span>
+                <span class="keyword">&lt;i</span> class=<span class="string">"fas fa-info-circle"</span><span class="keyword">&gt;&lt;/i&gt;</span> Aucun produit trouvé.
+            <span class="keyword">&lt;/div&gt;</span>
+        <span class="keyword">&lt;?php</span> <span class="keyword">endif</span>; <span class="keyword">?&gt;</span>
+    <span class="keyword">&lt;/div&gt;</span>
+<span class="keyword">&lt;/div&gt;</span>
+
+<span class="keyword">&lt;?php</span> <span class="keyword">require_once</span> __DIR__ . <span class="string">'/../layout/footer.php'</span>; <span class="keyword">?&gt;</span></pre>
+            </div>
+        </div>
+
+        <!-- SUITE PAGE SUIVANTE... -->
+        <div class="text-center my-5">
+            <p class="text-muted">Continuez pour voir les formulaires de création et édition...</p>
+            <i class="fas fa-arrow-down fa-2x text-primary"></i>
+        </div>
+
+        <!-- Accès rapide -->
+            <div class="text-center mt-5">
+                <h4>Accès rapide aux 3 parties</h4>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-3">
+                    <a href="exercice-1-index.html" class="btn btn-lg btn-warning" target="_blank">
+                        <i class="fas fa-database"></i> Sommaire
+                    </a>
+                    <a href="exercice-1-product-model-complet.html" class="btn btn-lg btn-primary" target="_blank">
+                        <i class="fas fa-database"></i> Partie 1
+                    </a>
+                    <a href="exercice-1-partie-2-views.html" class="btn btn-lg btn-success" target="_blank">
+                        <i class="fas fa-eye"></i> Partie 2
+                    </a>
+                    <a href="exercice-1-partie-3-formulaires.html" class="btn btn-lg btn-warning" target="_blank">
+                        <i class="fas fa-wpforms"></i> Partie 3
+                    </a>
+                </div>
+            </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function copyCode(button) {
+            const codeBlock = button.parentElement;
+            const preElement = codeBlock.querySelector('pre');
+            const code = preElement.textContent || preElement.innerText;
+            
+            navigator.clipboard.writeText(code).then(() => {
+                const originalHTML = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check"></i> Copié !';
+                button.classList.add('copied');
+                
+                setTimeout(() => {
+                    button.innerHTML = originalHTML;
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Erreur lors de la copie:', err);
+                alert('Erreur lors de la copie du code');
+            });
+        }
+    </script>
+</body>
+</html>

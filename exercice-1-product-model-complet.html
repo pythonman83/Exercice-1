@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercice 1 - Model Product - Solution Complète</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --code-bg: #1e293b;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.8;
+            background-color: #f9fafb;
+        }
+
+        .header {
+            background: var(--gradient-1);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .file-tree {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+        }
+
+        .file-tree .folder {
+            color: var(--warning-color);
+            font-weight: 600;
+        }
+
+        .file-tree .file {
+            color: var(--primary-color);
+        }
+
+        .file-tree .comment {
+            color: #6b7280;
+            font-style: italic;
+        }
+
+        .code-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .code-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            border-left: 5px solid var(--primary-color);
+            padding-left: 1rem;
+        }
+
+        .code-block {
+            background: var(--code-bg);
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            position: relative;
+            margin-top: 1rem;
+        }
+
+        .code-block pre {
+            margin: 0;
+            white-space: pre;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .copy-btn.copied {
+            background: var(--success-color);
+            border-color: var(--success-color);
+        }
+
+        .keyword { color: #ff79c6; }
+        .string { color: #f1fa8c; }
+        .comment { color: #6272a4; font-style: italic; }
+        .function { color: #50fa7b; }
+        .variable { color: #8be9fd; }
+        .number { color: #bd93f9; }
+
+        .info-box {
+            background: #e0f2fe;
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin: 1.5rem 0;
+        }
+
+        .success-box {
+            background: #d1fae5;
+            border-left: 5px solid var(--success-color);
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin: 1.5rem 0;
+        }
+
+        .warning-box {
+            background: #fef3c7;
+            border-left: 5px solid var(--warning-color);
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin: 1.5rem 0;
+        }
+
+        .file-badge {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="container">
+            <h1><i class="fas fa-box"></i> Exercice 1 : Création d'un Model "Product"</h1>
+            <p class="lead">Solution complète avec arborescence et code de tous les fichiers</p>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <!-- OBJECTIFS -->
+        <div class="success-box">
+            <h3><i class="fas fa-bullseye"></i> Objectifs de l'exercice</h3>
+            <ul>
+                <li>✅ Créer une table "products" dans la base de données</li>
+                <li>✅ Créer le modèle ProductModel.php avec les méthodes CRUD complètes</li>
+                <li>✅ Implémenter une méthode de recherche par nom</li>
+                <li>✅ Ajouter une validation du prix (doit être positif)</li>
+                <li>✅ Créer un CRUD complet avec interface utilisateur</li>
+            </ul>
+        </div>
+
+        <!-- ARBORESCENCE -->
+        <div class="code-section">
+            <h3><i class="fas fa-folder-tree"></i> Arborescence du Projet</h3>
+            
+            <div class="file-tree">
+<pre>
+mon-projet-mvc/
+│
+├── <span class="folder">📁 config/</span>
+│   └── <span class="file">📄 database.php</span>                <span class="comment"># Configuration de la base de données</span>
+│
+├── <span class="folder">📁 models/</span>
+│   └── <span class="file">📄 ProductModel.php</span>            <span class="comment"># Modèle pour les produits</span>
+│
+├── <span class="folder">📁 controllers/</span>
+│   └── <span class="file">📄 ProductController.php</span>       <span class="comment"># Contrôleur pour les produits</span>
+│
+├── <span class="folder">📁 views/</span>
+│   ├── <span class="folder">📁 layout/</span>
+│   │   ├── <span class="file">📄 header.php</span>              <span class="comment"># En-tête commun</span>
+│   │   └── <span class="file">📄 footer.php</span>              <span class="comment"># Pied de page commun</span>
+│   │
+│   └── <span class="folder">📁 products/</span>
+│       ├── <span class="file">📄 list.php</span>                <span class="comment"># Liste des produits</span>
+│       ├── <span class="file">📄 create.php</span>              <span class="comment"># Formulaire de création</span>
+│       └── <span class="file">📄 edit.php</span>                <span class="comment"># Formulaire d'édition</span>
+│
+├── <span class="folder">📁 public/</span>
+│   ├── <span class="folder">📁 css/</span>
+│   ├── <span class="folder">📁 js/</span>
+│   └── <span class="file">📄 index.php</span>                   <span class="comment"># Point d'entrée de l'application</span>
+│
+├── <span class="folder">📁 sql/</span>
+│   └── <span class="file">📄 create_products_table.sql</span>   <span class="comment"># Script SQL de création</span>
+│
+└── <span class="file">📄 .htaccess</span>                         <span class="comment"># Réécriture d'URL</span>
+</pre>
+            </div>
+        </div>
+
+        <!-- ÉTAPE 1: SQL -->
+        <div class="code-section">
+            <h3><span class="step-number">1</span> Script SQL - Création de la table</h3>
+            <div class="file-badge"><i class="fas fa-database"></i> sql/create_products_table.sql</div>
+            
+            <div class="info-box">
+                <strong><i class="fas fa-info-circle"></i> Description :</strong> Ce script crée la table "products" avec tous les champs nécessaires, y compris les contraintes et index.
+            </div>
+
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copier</button>
+                <pre><span class="comment">-- =====================================================
+-- Script de création de la table products
+-- =====================================================</span>
+
+<span class="comment">-- Suppression de la table si elle existe déjà</span>
+<span class="keyword">DROP TABLE IF EXISTS</span> <span class="function">products</span>;
+
+<span class="comment">-- Création de la table products</span>
+<span class="keyword">CREATE TABLE</span> <span class="function">products</span> (
+    <span class="variable">id</span> <span class="keyword">INT</span>(<span class="number">11</span>) <span class="keyword">AUTO_INCREMENT PRIMARY KEY</span>,
+    <span class="variable">name</span> <span class="keyword">VARCHAR</span>(<span class="number">255</span>) <span class="keyword">NOT NULL</span>,
+    <span class="variable">price</span> <span class="keyword">DECIMAL</span>(<span class="number">10</span>, <span class="number">2</span>) <span class="keyword">NOT NULL</span>,
+    <span class="variable">description</span> <span class="keyword">TEXT</span>,
+    <span class="variable">created_at</span> <span class="keyword">TIMESTAMP DEFAULT CURRENT_TIMESTAMP</span>,
+    <span class="variable">updated_at</span> <span class="keyword">TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP</span>,
+    
+    <span class="comment">-- Contrainte pour s'assurer que le prix est positif</span>
+    <span class="keyword">CONSTRAINT</span> <span class="function">check_price_positive</span> <span class="keyword">CHECK</span> (<span class="variable">price</span> > <span class="number">0</span>),
+    
+    <span class="comment">-- Index pour améliorer les performances de recherche par nom</span>
+    <span class="keyword">INDEX</span> <span class="function">idx_product_name</span> (<span class="variable">name</span>)
+) <span class="keyword">ENGINE</span>=<span class="function">InnoDB</span> <span class="keyword">DEFAULT CHARSET</span>=<span class="string">utf8mb4</span> <span class="keyword">COLLATE</span>=<span class="string">utf8mb4_unicode_ci</span>;
+
+<span class="comment">-- Insertion de données de test</span>
+<span class="keyword">INSERT INTO</span> <span class="function">products</span> (<span class="variable">name</span>, <span class="variable">price</span>, <span class="variable">description</span>) <span class="keyword">VALUES</span>
+(<span class="string">'Ordinateur Portable HP'</span>, <span class="number">899.99</span>, <span class="string">'Ordinateur portable 15 pouces, 8GB RAM, 512GB SSD'</span>),
+(<span class="string">'Souris Logitech MX Master'</span>, <span class="number">99.99</span>, <span class="string">'Souris ergonomique sans fil avec précision extrême'</span>),
+(<span class="string">'Clavier Mécanique RGB'</span>, <span class="number">129.99</span>, <span class="string">'Clavier mécanique gaming avec rétroéclairage RGB'</span>),
+(<span class="string">'Écran Dell 27 pouces'</span>, <span class="number">349.99</span>, <span class="string">'Écran 4K IPS, 60Hz, parfait pour le design'</span>),
+(<span class="string">'Webcam Logitech C920'</span>, <span class="number">79.99</span>, <span class="string">'Webcam Full HD 1080p pour visioconférences'</span>);
+
+<span class="comment">-- Vérification</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="function">products</span>;</pre>
+            </div>
+        </div>
+
+        <!-- ÉTAPE 2: DATABASE CONFIG -->
+        <div class="code-section">
+            <h3><span class="step-number">2</span> Configuration de la Base de Données</h3>
+            <div class="file-badge"><i class="fas fa-cog"></i> config/database.php</div>
+            
+            <div class="info-box">
+                <strong><i class="fas fa-info-circle"></i> Description :</strong> Classe singleton pour gérer la connexion à la base de données avec PDO.
+            </div>
+
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copier</button>
+                <pre><span class="keyword">&lt;?php</span>
+<span class="comment">/**
+ * Classe Database
+ * Gère la connexion à la base de données avec PDO
+ * Pattern Singleton pour une seule instance de connexion
+ */</span>
+<span class="keyword">class</span> <span class="function">Database</span> {
+    <span class="comment">// Paramètres de connexion</span>
+    <span class="keyword">private</span> <span class="variable">$host</span> = <span class="string">"localhost"</span>;
+    <span class="keyword">private</span> <span class="variable">$db_name</span> = <span class="string">"mon_app_mvc"</span>;        <span class="comment">// Nom de votre base de données</span>
+    <span class="keyword">private</span> <span class="variable">$username</span> = <span class="string">"root"</span>;              <span class="comment">// Votre utilisateur MySQL</span>
+    <span class="keyword">private</span> <span class="variable">$password</span> = <span class="string">""</span>;                  <span class="comment">// Votre mot de passe MySQL</span>
+    <span class="keyword">private</span> <span class="variable">$conn</span>;
+
+    <span class="comment">/**
+     * Obtenir la connexion à la base de données
+     * @return PDO|null Retourne l'objet PDO ou null en cas d'erreur
+     */</span>
+    <span class="keyword">public function</span> <span class="function">getConnection</span>() {
+        <span class="variable">$this</span>-><span class="variable">conn</span> = <span class="keyword">null</span>;
+
+        <span class="keyword">try</span> {
+            <span class="comment">// Création de la connexion PDO</span>
+            <span class="variable">$this</span>-><span class="variable">conn</span> = <span class="keyword">new</span> <span class="function">PDO</span>(
+                <span class="string">"mysql:host="</span> . <span class="variable">$this</span>-><span class="variable">host</span> . <span class="string">";dbname="</span> . <span class="variable">$this</span>-><span class="variable">db_name</span> . <span class="string">";charset=utf8mb4"</span>,
+                <span class="variable">$this</span>-><span class="variable">username</span>,
+                <span class="variable">$this</span>-><span class="variable">password</span>
+            );
+            
+            <span class="comment">// Configuration des options PDO</span>
+            <span class="variable">$this</span>-><span class="variable">conn</span>->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            <span class="variable">$this</span>-><span class="variable">conn</span>->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+            <span class="variable">$this</span>-><span class="variable">conn</span>->setAttribute(PDO::ATTR_EMULATE_PREPARES, <span class="keyword">false</span>);
+            
+        } <span class="keyword">catch</span>(PDOException <span class="variable">$e</span>) {
+            <span class="comment">// Gestion des erreurs de connexion</span>
+            <span class="keyword">echo</span> <span class="string">"Erreur de connexion à la base de données : "</span> . <span class="variable">$e</span>->getMessage();
+            <span class="keyword">die</span>();
+        }
+
+        <span class="keyword">return</span> <span class="variable">$this</span>-><span class="variable">conn</span>;
+    }
+}
+<span class="keyword">?&gt;</span></pre>
+            </div>
+        </div>
+
+        <!-- ÉTAPE 3: MODEL -->
+        <div class="code-section">
+            <h3><span class="step-number">3</span> Modèle Product (Model)</h3>
+            <div class="file-badge"><i class="fas fa-cube"></i> models/ProductModel.php</div>
+            
+            <div class="info-box">
+                <strong><i class="fas fa-info-circle"></i> Description :</strong> Classe ProductModel avec toutes les méthodes CRUD + recherche par nom + validation du prix.
+            </div>
+
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copier</button>
+                <pre><span class="keyword">&lt;?php</span>
+<span class="keyword">require_once</span> __DIR__ . <span class="string">'/../config/database.php'</span>;
+
+<span class="comment">/**
+ * Classe ProductModel
+ * Gère toutes les opérations CRUD pour les produits
+ */</span>
+<span class="keyword">class</span> <span class="function">ProductModel</span> {
+    <span class="comment">// Propriétés privées</span>
+    <span class="keyword">private</span> <span class="variable">$conn</span>;
+    <span class="keyword">private</span> <span class="variable">$table</span> = <span class="string">"products"</span>;
+
+    <span class="comment">// Propriétés publiques correspondant aux colonnes de la table</span>
+    <span class="keyword">public</span> <span class="variable">$id</span>;
+    <span class="keyword">public</span> <span class="variable">$name</span>;
+    <span class="keyword">public</span> <span class="variable">$price</span>;
+    <span class="keyword">public</span> <span class="variable">$description</span>;
+    <span class="keyword">public</span> <span class="variable">$created_at</span>;
+    <span class="keyword">public</span> <span class="variable">$updated_at</span>;
+
+    <span class="comment">// Tableau pour stocker les erreurs de validation</span>
+    <span class="keyword">public</span> <span class="variable">$errors</span> = [];
+
+    <span class="comment">/**
+     * Constructeur - Initialise la connexion à la base de données
+     */</span>
+    <span class="keyword">public function</span> <span class="function">__construct</span>() {
+        <span class="variable">$database</span> = <span class="keyword">new</span> <span class="function">Database</span>();
+        <span class="variable">$this</span>-><span class="variable">conn</span> = <span class="variable">$database</span>->getConnection();
+    }
+
+    <span class="comment">/**
+     * Valider les données du produit
+     * @return bool True si valide, False sinon
+     */</span>
+    <span class="keyword">public function</span> <span class="function">validate</span>() {
+        <span class="variable">$this</span>-><span class="variable">errors</span> = [];
+
+        <span class="comment">// Validation du nom</span>
+        <span class="keyword">if</span> (empty(<span class="variable">$this</span>-><span class="variable">name</span>)) {
+            <span class="variable">$this</span>-><span class="variable">errors</span>[<span class="string">'name'</span>] = <span class="string">"Le nom du produit est obligatoire."</span>;
+        } <span class="keyword">elseif</span> (strlen(<span class="variable">$this</span>-><span class="variable">name</span>) < <span class="number">3</span>) {
+            <span class="variable">$this</span>-><span class="variable">errors</span>[<span class="string">'name'</span>] = <span class="string">"Le nom doit contenir au moins 3 caractères."</span>;
+        }
+
+        <span class="comment">// Validation du prix</span>
+        <span class="keyword">if</span> (empty(<span class="variable">$this</span>-><span class="variable">price</span>)) {
+            <span class="variable">$this</span>-><span class="variable">errors</span>[<span class="string">'price'</span>] = <span class="string">"Le prix est obligatoire."</span>;
+        } <span class="keyword">elseif</span> (!is_numeric(<span class="variable">$this</span>-><span class="variable">price</span>)) {
+            <span class="variable">$this</span>-><span class="variable">errors</span>[<span class="string">'price'</span>] = <span class="string">"Le prix doit être un nombre."</span>;
+        } <span class="keyword">elseif</span> (<span class="variable">$this</span>-><span class="variable">price</span> <= <span class="number">0</span>) {
+            <span class="variable">$this</span>-><span class="variable">errors</span>[<span class="string">'price'</span>] = <span class="string">"Le prix doit être positif (supérieur à 0)."</span>;
+        }
+
+        <span class="keyword">return</span> empty(<span class="variable">$this</span>-><span class="variable">errors</span>);
+    }
+
+    <span class="comment">/**
+     * Lire tous les produits
+     * @return PDOStatement Résultat de la requête
+     */</span>
+    <span class="keyword">public function</span> <span class="function">readAll</span>() {
+        <span class="variable">$query</span> = <span class="string">"SELECT * FROM "</span> . <span class="variable">$this</span>-><span class="variable">table</span> . <span class="string">" ORDER BY created_at DESC"</span>;
+        <span class="variable">$stmt</span> = <span class="variable">$this</span>-><span class="variable">conn</span>->prepare(<span class="variable">$query</span>);
+        <span class="variable">$stmt</span>->execute();
+        <span class="keyword">return</span> <span class="variable">$stmt</span>;
+    }
+
+    <span class="comment">/**
+     * Lire un produit par son ID
+     * @return bool True si trouvé, False sinon
+     */</span>
+    <span class="keyword">public function</span> <span class="function">readOne</span>() {
+        <span class="variable">$query</span> = <span class="string">"SELECT * FROM "</span> . <span class="variable">$this</span>-><span class="variable">table</span> . <span class="string">" WHERE id = :id LIMIT 1"</span>;
+        <span class="variable">$stmt</span> = <span class="variable">$this</span>-><span class="variable">conn</span>->prepare(<span class="variable">$query</span>);
+        <span class="variable">$stmt</span>->bindParam(<span class="string">':id'</span>, <span class="variable">$this</span>-><span class="variable">id</span>, PDO::PARAM_INT);
+        <span class="variable">$stmt</span>->execute();
+        
+        <span class="variable">$row</span> = <span class="variable">$stmt</span>->fetch();
+        
+        <span class="keyword">if</span> (<span class="variable">$row</span>) {
+            <span class="variable">$this</span>-><span class="variable">name</span> = <span class="variable">$row</span>[<span class="string">'name'</span>];
+            <span class="variable">$this</span>-><span class="variable">price</span> = <span class="variable">$row</span>[<span class="string">'price'</span>];
+            <span class="variable">$this</span>-><span class="variable">description</span> = <span class="variable">$row</span>[<span class="string">'description'</span>];
+            <span class="variable">$this</span>-><span class="variable">created_at</span> = <span class="variable">$row</span>[<span class="string">'created_at'</span>];
+            <span class="variable">$this</span>-><span class="variable">updated_at</span> = <span class="variable">$row</span>[<span class="string">'updated_at'</span>];
+            <span class="keyword">return</span> <span class="keyword">true</span>;
+        }
+        
+        <span class="keyword">return</span> <span class="keyword">false</span>;
+    }
+
+    <span class="comment">/**
+     * Rechercher des produits par nom
+     * @param string $searchTerm Terme de recherche
+     * @return PDOStatement Résultat de la requête
+     */</span>
+    <span class="keyword">public function</span> <span class="function">searchByName</span>(<span class="variable">$searchTerm</span>) {
+        <span class="variable">$query</span> = <span class="string">"SELECT * FROM "</span> . <span class="variable">$this</span>-><span class="variable">table</span> . 
+                  <span class="string">" WHERE name LIKE :search ORDER BY name ASC"</span>;
+        
+        <span class="variable">$stmt</span> = <span class="variable">$this</span>-><span class="variable">conn</span>->prepare(<span class="variable">$query</span>);
+        
+        <span class="comment">// Ajouter les % pour la recherche LIKE</span>
+        <span class="variable">$searchTerm</span> = <span class="string">"%{$searchTerm}%"</span>;
+        <span class="variable">$stmt</span>->bindParam(<span class="string">':search'</span>, <span class="variable">$searchTerm</span>);
+        
+        <span class="variable">$stmt</span>->execute();
+        <span class="keyword">return</span> <span class="variable">$stmt</span>;
+    }
+
+    <span class="comment">/**
+     * Créer un nouveau produit
+     * @return bool True si succès, False sinon
+     */</span>
+    <span class="keyword">public function</span> <span class="function">create</span>() {
+        <span class="comment">// Valider avant de créer</span>
+        <span class="keyword">if</span> (!<span class="variable">$this</span>->validate()) {
+            <span class="keyword">return</span> <span class="keyword">false</span>;
+        }
+
+        <span class="variable">$query</span> = <span class="string">"INSERT INTO "</span> . <span class="variable">$this</span>-><span class="variable">table</span> . <span class="string">"
+                  SET name = :name, 
+                      price = :price, 
+                      description = :description"</span>;
+        
+        <span class="variable">$stmt</span> = <span class="variable">$this</span>-><span class="variable">conn</span>->prepare(<span class="variable">$query</span>);
+        
+        <span class="comment">// Nettoyer et sécuriser les données</span>
+        <span class="variable">$this</span>-><span class="variable">name</span> = htmlspecialchars(strip_tags(<span class="variable">$this</span>-><span class="variable">name</span>));
+        <span class="variable">$this</span>-><span class="variable">price</span> = htmlspecialchars(strip_tags(<span class="variable">$this</span>-><span class="variable">price</span>));
+        <span class="variable">$this</span>-><span class="variable">description</span> = htmlspecialchars(strip_tags(<span class="variable">$this</span>-><span class="variable">description</span>));
+        
+        <span class="comment">// Lier les paramètres</span>
+        <span class="variable">$stmt</span>->bindParam(<span class="string">':name'</span>, <span class="variable">$this</span>-><span class="variable">name</span>);
+        <span class="variable">$stmt</span>->bindParam(<span class="string">':price'</span>, <span class="variable">$this</span>-><span class="variable">price</span>);
+        <span class="variable">$stmt</span>->bindParam(<span class="string">':description'</span>, <span class="variable">$this</span>-><span class="variable">description</span>);
+        
+        <span class="keyword">if</span> (<span class="variable">$stmt</span>->execute()) {
+            <span class="variable">$this</span>-><span class="variable">id</span> = <span class="variable">$this</span>-><span class="variable">conn</span>->lastInsertId();
+            <span class="keyword">return</span> <span class="keyword">true</span>;
+        }
+        
+        <span class="keyword">return</span> <span class="keyword">false</span>;
+    }
+
+    <span class="comment">/**
+     * Mettre à jour un produit existant
+     * @return bool True si succès, False sinon
+     */</span>
+    <span class="keyword">public function</span> <span class="function">update</span>() {
+        <span class="comment">// Valider avant de mettre à jour</span>
+        <span class="keyword">if</span> (!<span class="variable">$this</span>->validate()) {
+            <span class="keyword">return</span> <span class="keyword">false</span>;
+        }
+
+        <span class="variable">$query</span> = <span class="string">"UPDATE "</span> . <span class="variable">$this</span>-><span class="variable">table</span> . <span class="string">"
+                  SET name = :name, 
+                      price = :price, 
+                      description = :description
+                  WHERE id = :id"</span>;
+        
+        <span class="variable">$stmt</span> = <span class="variable">$this</span>-><span class="variable">conn</span>->prepare(<span class="variable">$query</span>);
+        
+        <span class="comment">// Nettoyer les données</span>
+        <span class="variable">$this</span>-><span class="variable">name</span> = htmlspecialchars(strip_tags(<span class="variable">$this</span>-><span class="variable">name</span>));
+        <span class="variable">$this</span>-><span class="variable">price</span> = htmlspecialchars(strip_tags(<span class="variable">$this</span>-><span class="variable">price</span>));
+        <span class="variable">$this</span>-><span class="variable">description</span> = htmlspecialchars(strip_tags(<span class="variable">$this</span>-><span class="variable">description</span>));
+        <span class="variable">$this</span>-><span class="variable">id</span> = htmlspecialchars(strip_tags(<span class="variable">$this</span>-><span class="variable">id</span>));
+        
+        <span class="comment">// Lier les paramètres</span>
+        <span class="variable">$stmt</span>->bindParam(<span class="string">':name'</span>, <span class="variable">$this</span>-><span class="variable">name</span>);
+        <span class="variable">$stmt</span>->bindParam(<span class="string">':price'</span>, <span class="variable">$this</span>-><span class="variable">price</span>);
+        <span class="variable">$stmt</span>->bindParam(<span class="string">':description'</span>, <span class="variable">$this</span>-><span class="variable">description</span>);
+        <span class="variable">$stmt</span>->bindParam(<span class="string">':id'</span>, <span class="variable">$this</span>-><span class="variable">id</span>, PDO::PARAM_INT);
+        
+        <span class="keyword">return</span> <span class="variable">$stmt</span>->execute();
+    }
+
+    <span class="comment">/**
+     * Supprimer un produit
+     * @return bool True si succès, False sinon
+     */</span>
+    <span class="keyword">public function</span> <span class="function">delete</span>() {
+        <span class="variable">$query</span> = <span class="string">"DELETE FROM "</span> . <span class="variable">$this</span>-><span class="variable">table</span> . <span class="string">" WHERE id = :id"</span>;
+        <span class="variable">$stmt</span> = <span class="variable">$this</span>-><span class="variable">conn</span>->prepare(<span class="variable">$query</span>);
+        
+        <span class="variable">$this</span>-><span class="variable">id</span> = htmlspecialchars(strip_tags(<span class="variable">$this</span>-><span class="variable">id</span>));
+        <span class="variable">$stmt</span>->bindParam(<span class="string">':id'</span>, <span class="variable">$this</span>-><span class="variable">id</span>, PDO::PARAM_INT);
+        
+        <span class="keyword">return</span> <span class="variable">$stmt</span>->execute();
+    }
+
+    <span class="comment">/**
+     * Compter le nombre total de produits
+     * @return int Nombre de produits
+     */</span>
+    <span class="keyword">public function</span> <span class="function">count</span>() {
+        <span class="variable">$query</span> = <span class="string">"SELECT COUNT(*) as total FROM "</span> . <span class="variable">$this</span>-><span class="variable">table</span>;
+        <span class="variable">$stmt</span> = <span class="variable">$this</span>-><span class="variable">conn</span>->prepare(<span class="variable">$query</span>);
+        <span class="variable">$stmt</span>->execute();
+        <span class="variable">$row</span> = <span class="variable">$stmt</span>->fetch();
+        <span class="keyword">return</span> <span class="variable">$row</span>[<span class="string">'total'</span>];
+    }
+}
+<span class="keyword">?&gt;</span></pre>
+            </div>
+        </div>
+
+        <!-- ÉTAPE 4: CONTROLLER -->
+        <div class="code-section">
+            <h3><span class="step-number">4</span> Contrôleur Product (Controller)</h3>
+            <div class="file-badge"><i class="fas fa-cogs"></i> controllers/ProductController.php</div>
+            
+            <div class="info-box">
+                <strong><i class="fas fa-info-circle"></i> Description :</strong> Contrôleur qui gère toutes les actions CRUD pour les produits.
+            </div>
+
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copier</button>
+                <pre><span class="keyword">&lt;?php</span>
+<span class="keyword">require_once</span> __DIR__ . <span class="string">'/../models/ProductModel.php'</span>;
+
+<span class="comment">/**
+ * Classe ProductController
+ * Gère la logique de contrôle pour les produits
+ */</span>
+<span class="keyword">class</span> <span class="function">ProductController</span> {
+    <span class="keyword">private</span> <span class="variable">$productModel</span>;
+
+    <span class="comment">/**
+     * Constructeur - Initialise le modèle
+     */</span>
+    <span class="keyword">public function</span> <span class="function">__construct</span>() {
+        <span class="variable">$this</span>-><span class="variable">productModel</span> = <span class="keyword">new</span> <span class="function">ProductModel</span>();
+    }
+
+    <span class="comment">/**
+     * Afficher la liste de tous les produits
+     */</span>
+    <span class="keyword">public function</span> <span class="function">index</span>() {
+        <span class="comment">// Vérifier s'il y a une recherche</span>
+        <span class="keyword">if</span> (isset(<span class="variable">$_GET</span>[<span class="string">'search'</span>]) && !empty(<span class="variable">$_GET</span>[<span class="string">'search'</span>])) {
+            <span class="variable">$search</span> = <span class="variable">$_GET</span>[<span class="string">'search'</span>];
+            <span class="variable">$products</span> = <span class="variable">$this</span>-><span class="variable">productModel</span>->searchByName(<span class="variable">$search</span>);
+            <span class="variable">$title</span> = <span class="string">"Résultats de recherche : "</span> . htmlspecialchars(<span class="variable">$search</span>);
+        } <span class="keyword">else</span> {
+            <span class="variable">$products</span> = <span class="variable">$this</span>-><span class="variable">productModel</span>->readAll();
+            <span class="variable">$title</span> = <span class="string">"Liste des Produits"</span>;
+        }
+        
+        <span class="comment">// Récupérer les messages de session s'il y en a</span>
+        <span class="variable">$message</span> = <span class="variable">$_GET</span>[<span class="string">'message'</span>] ?? <span class="keyword">null</span>;
+        
+        <span class="keyword">require_once</span> __DIR__ . <span class="string">'/views/products/list.php'</span>;
+    }
+
+    <span class="comment">/**
+     * Afficher le formulaire de création d'un produit
+     */</span>
+    <span class="keyword">public function</span> <span class="function">create</span>() {
+        <span class="variable">$title</span> = <span class="string">"Créer un Produit"</span>;
+        <span class="variable">$errors</span> = [];
+        <span class="keyword">require_once</span> __DIR__ . <span class="string">'/views/products/create.php'</span>;
+    }
+
+    <span class="comment">/**
+     * Enregistrer un nouveau produit dans la base de données
+     */</span>
+    <span class="keyword">public function</span> <span class="function">store</span>() {
+        <span class="keyword">if</span> (<span class="variable">$_SERVER</span>[<span class="string">'REQUEST_METHOD'</span>] === <span class="string">'POST'</span>) {
+            <span class="comment">// Récupérer les données du formulaire</span>
+            <span class="variable">$this</span>-><span class="variable">productModel</span>-><span class="variable">name</span> = <span class="variable">$_POST</span>[<span class="string">'name'</span>] ?? <span class="string">''</span>;
+            <span class="variable">$this</span>-><span class="variable">productModel</span>-><span class="variable">price</span> = <span class="variable">$_POST</span>[<span class="string">'price'</span>] ?? <span class="string">''</span>;
+            <span class="variable">$this</span>-><span class="variable">productModel</span>-><span class="variable">description</span> = <span class="variable">$_POST</span>[<span class="string">'description'</span>] ?? <span class="string">''</span>;
+
+            <span class="comment">// Tenter de créer le produit</span>
+            <span class="keyword">if</span> (<span class="variable">$this</span>-><span class="variable">productModel</span>->create()) {
+                <span class="comment">// Redirection avec message de succès</span>
+                header(<span class="string">'Location: index.php?message=created'</span>);
+                <span class="keyword">exit</span>();
+            } <span class="keyword">else</span> {
+                <span class="comment">// Afficher le formulaire avec les erreurs</span>
+                <span class="variable">$title</span> = <span class="string">"Créer un Produit"</span>;
+                <span class="variable">$errors</span> = <span class="variable">$this</span>-><span class="variable">productModel</span>-><span class="variable">errors</span>;
+                <span class="keyword">require_once</span> __DIR__ . <span class="string">'/views/products/create.php'</span>;
+            }
+        }
+    }
+
+    <span class="comment">/**
+     * Afficher le formulaire d'édition d'un produit
+     */</span>
+    <span class="keyword">public function</span> <span class="function">edit</span>() {
+        <span class="keyword">if</span> (isset(<span class="variable">$_GET</span>[<span class="string">'id'</span>])) {
+            <span class="variable">$this</span>-><span class="variable">productModel</span>-><span class="variable">id</span> = <span class="variable">$_GET</span>[<span class="string">'id'</span>];
+            
+            <span class="keyword">if</span> (<span class="variable">$this</span>-><span class="variable">productModel</span>->readOne()) {
+                <span class="variable">$product</span> = <span class="variable">$this</span>-><span class="variable">productModel</span>;
+                <span class="variable">$title</span> = <span class="string">"Modifier le Produit"</span>;
+                <span class="variable">$errors</span> = [];
+                <span class="keyword">require_once</span> __DIR__ . <span class="string">'/views/products/edit.php'</span>;
+            } <span class="keyword">else</span> {
+                <span class="comment">// Produit non trouvé</span>
+                header(<span class="string">'Location: index.php?message=not_found'</span>);
+                <span class="keyword">exit</span>();
+            }
+        } <span class="keyword">else</span> {
+            header(<span class="string">'Location: index.php'</span>);
+            <span class="keyword">exit</span>();
+        }
+    }
+
+    <span class="comment">/**
+     * Mettre à jour un produit existant
+     */</span>
+    <span class="keyword">public function</span> <span class="function">update</span>() {
+        <span class="keyword">if</span> (<span class="variable">$_SERVER</span>[<span class="string">'REQUEST_METHOD'</span>] === <span class="string">'POST'</span>) {
+            <span class="comment">// Récupérer les données</span>
+            <span class="variable">$this</span>-><span class="variable">productModel</span>-><span class="variable">id</span> = <span class="variable">$_POST</span>[<span class="string">'id'</span>] ?? <span class="string">''</span>;
+            <span class="variable">$this</span>-><span class="variable">productModel</span>-><span class="variable">name</span> = <span class="variable">$_POST</span>[<span class="string">'name'</span>] ?? <span class="string">''</span>;
+            <span class="variable">$this</span>-><span class="variable">productModel</span>-><span class="variable">price</span> = <span class="variable">$_POST</span>[<span class="string">'price'</span>] ?? <span class="string">''</span>;
+            <span class="variable">$this</span>-><span class="variable">productModel</span>-><span class="variable">description</span> = <span class="variable">$_POST</span>[<span class="string">'description'</span>] ?? <span class="string">''</span>;
+
+            <span class="comment">// Tenter de mettre à jour</span>
+            <span class="keyword">if</span> (<span class="variable">$this</span>-><span class="variable">productModel</span>->update()) {
+                header(<span class="string">'Location: index.php?message=updated'</span>);
+                <span class="keyword">exit</span>();
+            } <span class="keyword">else</span> {
+                <span class="comment">// Afficher le formulaire avec les erreurs</span>
+                <span class="variable">$product</span> = <span class="variable">$this</span>-><span class="variable">productModel</span>;
+                <span class="variable">$title</span> = <span class="string">"Modifier le Produit"</span>;
+                <span class="variable">$errors</span> = <span class="variable">$this</span>-><span class="variable">productModel</span>-><span class="variable">errors</span>;
+                <span class="keyword">require_once</span> __DIR__ . <span class="string">'/views/products/edit.php'</span>;
+            }
+        }
+    }
+
+    <span class="comment">/**
+     * Supprimer un produit
+     */</span>
+    <span class="keyword">public function</span> <span class="function">delete</span>() {
+        <span class="keyword">if</span> (isset(<span class="variable">$_GET</span>[<span class="string">'id'</span>])) {
+            <span class="variable">$this</span>-><span class="variable">productModel</span>-><span class="variable">id</span> = <span class="variable">$_GET</span>[<span class="string">'id'</span>];
+
+            <span class="keyword">if</span> (<span class="variable">$this</span>-><span class="variable">productModel</span>->delete()) {
+                header(<span class="string">'Location: index.php?message=deleted'</span>);
+                <span class="keyword">exit</span>();
+            } <span class="keyword">else</span> {
+                header(<span class="string">'Location: index.php?message=error'</span>);
+                <span class="keyword">exit</span>();
+            }
+        } <span class="keyword">else</span> {
+            header(<span class="string">'Location: index.php'</span>);
+            <span class="keyword">exit</span>();
+        }
+    }
+}
+<span class="keyword">?&gt;</span></pre>
+            </div>
+        </div>
+
+        <!-- SUITE DANS LA PAGE 2... -->
+        <div class="text-center my-5">
+            <p class="text-muted">Continuez à faire défiler pour voir les vues et le point d'entrée...</p>
+            <i class="fas fa-arrow-down fa-2x text-primary"></i>
+        </div>
+        <!-- Accès rapide -->
+            <div class="text-center mt-5">
+                <h4>Accès rapide aux 3 parties</h4>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-3">
+                    <a href="exercice-1-index.html" class="btn btn-lg btn-warning" target="_blank">
+                        <i class="fas fa-database"></i> Sommaire
+                    </a>
+                    <a href="exercice-1-product-model-complet.html" class="btn btn-lg btn-primary" target="_blank">
+                        <i class="fas fa-database"></i> Partie 1
+                    </a>
+                    <a href="exercice-1-partie-2-views.html" class="btn btn-lg btn-success" target="_blank">
+                        <i class="fas fa-eye"></i> Partie 2
+                    </a>
+                    <a href="exercice-1-partie-3-formulaires.html" class="btn btn-lg btn-warning" target="_blank">
+                        <i class="fas fa-wpforms"></i> Partie 3
+                    </a>
+                </div>
+            </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function copyCode(button) {
+            const codeBlock = button.parentElement;
+            const preElement = codeBlock.querySelector('pre');
+            const code = preElement.textContent || preElement.innerText;
+            
+            navigator.clipboard.writeText(code).then(() => {
+                const originalHTML = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check"></i> Copié !';
+                button.classList.add('copied');
+                
+                setTimeout(() => {
+                    button.innerHTML = originalHTML;
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Erreur lors de la copie:', err);
+                alert('Erreur lors de la copie du code');
+            });
+        }
+    </script>
+</body>
+</html>
